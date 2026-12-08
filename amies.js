@@ -1,0 +1,181 @@
+/* ==========================================================================
+   CONFIGURATION : c'est le SEUL fichier que tu as besoin de modifier.
+   (Sauvegarde, puis ouvre index.html dans ton navigateur pour tester.)
+
+   - Garde les guillemets "..." et les virgules à la fin des lignes.
+   - Dans un texte, {prenom} est remplacé automatiquement par le prénom.
+   - Les photos doivent être dans le même dossier que index.html.
+   ========================================================================== */
+
+/* ---------- 1. RÉGLAGES GÉNÉRAUX ---------- */
+const REGLAGES = {
+  // Titre dans l'onglet du navigateur
+  titreOnglet: "🎄 Une surprise t'attend",
+
+  // Écran d'accueil (avant le code)
+  accueilTitre: "Joyeux Noël",   // évite les émojis dans ce titre (ils s'affichent mal)
+  accueilTexte: "Entre ton code secret pour ouvrir ton cadeau",
+
+  // Apparaît après 2 mauvais essais (laisse "" pour ne rien afficher)
+  indice: "Indice : ton code se trouve dans le message que je t'ai envoyé 😉",
+
+  // Décor autour de la photo (tes fleurs ! remplace par "❄️ ⭐ ❄️" si tu préfères)
+  decorCadre: "🌸 🌷 🌹 🌷 🌸",
+
+  // Musique : laisse "" pour la petite mélodie de boîte à musique intégrée,
+  // ou écris "musique.mp3" (fichier à mettre dans le dossier) pour ta musique.
+  musique: "",
+};
+
+/* ---------- 2. TEXTES COMMUNS (utilisés si une amie n'a pas les siens) ---------- */
+const PAR_DEFAUT = {
+  titre: "Joyeux Noël, {prenom} !",
+
+  message:
+    "Chère {prenom}, cette année encore, tu as rendu mes jours plus lumineux. " +
+    "Merci pour ton rire, ta présence et ta fidélité. " +
+    "Que Noël t'apporte la paix, la joie et tout ce que ton cœur désire. " +
+    "Quelle chance de t'avoir dans ma vie.",
+
+  // Chaque ligne apparaît l'une après l'autre
+  poeme: [
+    "Sous la neige qui danse et les étoiles qui brillent,",
+    "Je pense à toi, ma douce amie.",
+    "Que ce Noël t'offre mille lumières,",
+    "Et que la joie dans ton cœur ne s'éteigne jamais.",
+  ],
+
+  // Les 3 petits cadeaux à ouvrir (mets 0 à 3 messages, pas plus)
+  voeux: [
+      "Que 2026 se termine de la merveilleuse des manière possible .",
+      "Que tes plus beaux rêves trouvent enfin leur chemin.",
+      "N'oublie que tu comptes énormément pour moi. 💖",
+      "bonne fête de Noël et aie une merveilleuse fin d'année 2026 !",
+  ],
+
+  sousTitre: "✨ Que ce jour te soit béni ✨",
+  signature: "Avec toute mon affection 💌",
+};
+
+/* ---------- 3. TES CODES ---------- */
+/* Pour chaque code : ce que la personne reçoit.
+   - Un code "normal" a un prénom et une photo déjà prêts (prenom, photo).
+   - Un code "libre" (libre: true) demande à la personne d'écrire son prénom
+     et de choisir sa photo avant d'ouvrir son cadeau.
+   - message / poeme / voeux / titre / sousTitre / signature : texte rien que pour
+     ce code. Ce que tu n'écris pas est repris dans PAR_DEFAUT (section 2).
+   - modele: "1111" = reprend tous les textes du code 1111.
+   Le code peut s'écrire en majuscules ou minuscules, avec ou sans accents.   */
+const AMIES = [
+  {
+    code: "amour",           // 👈 change-le pour quelque chose de personnel
+    prenom: "Auriane",         // 👈 corrige le prénom si besoin
+    photo: "photo.jpg",
+    musique: "musique-auri.mp3",
+
+    // 👇 TEXTE DU CODE 1111 : remplace-le par le tien
+    message:
+      "Très Chère {prenom}, merci pour ta bonne humeur  " +
+      "qui illuminent mes journées  " +
+      "Je te souhaite une joie remplie de joie, de rires et de sourires. " +
+      "Que cette fête soit un moment de bonheur partagé avec ceux que tu aimes. " +
+      " je t'aime❤️❤️❤️",
+    poeme: [
+      
+    ],
+    voeux: [
+      "Que 2026 se termine de la merveilleuse des manière possible pour toi.",
+      "Que ton sourire reste aussi lumineux que toujours.",
+      "Merci d'être mon amie, ma dulciné mon amour pour la vie ❤️❤️❤️",
+    ],
+  },
+
+  {
+    code: "nelly",
+    prenom: "Nelly",
+    photo: "photo1.jpeg",
+    musique: "musique-noel.mp3",
+    // (pas de texte ici : elle reçoit les textes de PAR_DEFAUT)
+     message:
+    "Très Chère {prenom}, cette année encore, tu as rendu mes jours plus lumineux. " +
+    "Merci pour ta présence et ta fidélité. " +
+    "Que ce jour de Noël t'apporte la paix, la joie et tout ce que ton cœur désire. " +
+    "Quelle chance de t'avoir ." +
+    "merci pour tout "+
+    " Quelle chance de t'avoir sur mon chemin" +
+    " Une amie précieuse que je garde avec soin" +
+    " Merci pour ta présence et pour tout ce que tu fais" +
+    " Que le Seigneur te le rende au-delà de tes souhaits" ,
+
+  // Chaque ligne apparaît l'une après l'autre
+  poeme: [
+  "Sous les étoiles qui illuminent cette nuit sacrée"+
+  " NOUS célébrons la naissance de Jésus, notre Sauveur ."+
+  " Que sa lumière éclaire tes sentiers"+
+  " Et que sa grâce t'accompagne pour l'éternité."+
+
+  "Que le Seigneur remplisse ton cœur de paix"+
+  "Qu'il te donne la force d'avancer sans jamais faiblir"+
+  "Qu'il bénisse tes projets et chacun de tes souhaits"+
+  "Et que son amour ne cesse jamais de t'épanouir"+
+
+  "Joyeux Noël, que Jésus soit ta lumière et ta joie !"
+  ],
+  },
+
+  {
+    // 👇 CODE LIBRE : la personne écrit son prénom et choisit sa photo
+    code: "ami",
+    libre: true,
+    musique: "musique-nelly.mp3",
+
+    // 👇 TEXTE DU CODE 3333 : remplace-le par le tien
+    titre: "Bonne fête de Noël, {prenom} !",
+    message:
+      "chère {prenom}, Noël est le moment idéal pour te dire merci " +
+      "d'être là, avec ta présence et ton énergie. Que cette fête t'apporte de la joie et du bonheur, " +
+      "des rires et de belles surprises. Profite de chaque instant.",
+    poeme: [
+      "Que les étoiles de cette nuit de Noël",
+      " Brille pour toi, {prenom}.",
+      "Que chaque jour de l'année qui vient",
+      "Soit un cadeau pour ton cœur.",
+    ],
+    voeux: [
+      "Que cette nouvelle année te réserve de belles victoires.",
+      "Que la paix et la joie remplissent ta maison.",
+      "Tu es une belle personne, ne l'oublie jamais. ",
+    ],
+  },
+
+  {
+    // 👇 CODE LIBRE : même fonctionnement que 3333, mais avec les textes du code 1111
+    code: "noel",
+    musique: "musique-noel.mp3",
+    libre: true,
+         
+     titre: "Bonne fête de Noël, {prenom} !",
+    message:
+      "Très chère {prenom}, en ce jour béni de Noël,"+
+      " Je remercie le Seigneur de t'avoir accordé sa grâce. "+
+     " Ta présence et ta fidélité sont des cadeaux précieux"+
+     " Et je prie que Dieu veille toujours sur toi ."+
+      "                                        "+
+     " Que Jésus remplisse ton cœur de paix" +
+      " Qu'il t'accorde la joie et l'amour à jamais" +
+      " Qu'il guide tes pas et bénisse tes projets" +
+      " Et que sa grâce t'accompagne chaque jour " +
+      " Joyeux Noël ! Que Dieu te bénisse abondamment. ❤️",
+  poeme: [
+      "Que les étoiles de cette nuit de Noël",
+      " Brille pour toi, {prenom}.",
+      "Que chaque jour de l'année qui vient",
+      "Soit un cadeau pour ton cœur.",
+    ],
+    voeux: [
+      "Que cette nouvelle année te réserve de belles victoires.",
+      "Que la paix et la joie remplissent ta maison.",
+      "Tu es une belle personne, ne l'oublie jamais. ",
+    ],
+  },
+];
