@@ -1,0 +1,301 @@
+/* ================= BASE ================= */
+:root {
+  --or: #ffd36b;
+  --rose: #ff8fb3;
+  --texte: #f4f1ff;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: var(--texte);
+  background: radial-gradient(ellipse at 50% 0%, #1b2b70 0%, #0b1440 45%, #050816 100%) fixed;
+  background-color: #050816;
+  overflow-x: hidden;
+}
+
+/* Calques plein écran (taille réglée par app.js) */
+#fond, #feux { position: fixed; top: 0; left: 0; pointer-events: none; }
+#fond { z-index: 0; }
+#feux { z-index: 5; }
+
+.ecran {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  text-align: center;
+}
+.ecran.haut { justify-content: flex-start; padding-top: 32px; padding-bottom: 60px; }
+
+/* ================= ACCUEIL ================= */
+.sapin {
+  font-size: 4.2rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 18px rgba(255, 211, 107, .55));
+  animation: flotte 3.2s ease-in-out infinite;
+}
+h1, .titre-or {
+  font-family: "Segoe Script", "Brush Script MT", "Snell Roundhand", cursive;
+  font-weight: 700;
+  margin: 10px 0 6px;
+  font-size: clamp(2.2rem, 9vw, 3.6rem);
+  line-height: 1.15;
+  color: var(--or);
+  background: linear-gradient(100deg, #ffe9a8 0%, #ffd36b 30%, #ff9fbf 55%, #ffd36b 80%, #ffe9a8 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: brille 6s linear infinite;
+  text-shadow: none;
+}
+.sous-titre { font-size: 1.05rem; opacity: .92; margin: 8px 0 18px; }
+
+#formulaire, #perso-form { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 6px 0; }
+#code, #perso-nom {
+  width: min(330px, 86vw);
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 211, 107, .6);
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  font-size: 1.15rem;
+  text-align: center;
+  letter-spacing: .18em;
+  outline: none;
+  transition: box-shadow .25s, border-color .25s;
+}
+#code::placeholder, #perso-nom::placeholder { color: rgba(255, 255, 255, .5); letter-spacing: .04em; }
+#code:focus, #perso-nom:focus { border-color: var(--or); box-shadow: 0 0 0 4px rgba(255, 211, 107, .22), 0 0 24px rgba(255, 211, 107, .35); }
+
+button { font: inherit; }
+#formulaire button, #perso-form button[type="submit"], .btn-doux {
+  padding: 13px 34px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd36b, #ff9f5a);
+  color: #3b1a05;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(255, 170, 70, .35);
+  transition: transform .2s, box-shadow .2s;
+}
+#formulaire button:hover, #perso-form button[type="submit"]:hover, .btn-doux:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 28px rgba(255, 170, 70, .5); }
+#formulaire button:active, #perso-form button[type="submit"]:active, .btn-doux:active { transform: scale(.98); }
+.btn-doux { margin-top: 18px; padding: 11px 26px; font-size: .98rem; }
+
+.erreur { color: #ff9aa8; min-height: 1.6em; margin: 12px 0 0; font-weight: 600; }
+.indice { color: var(--or); font-size: .95rem; margin: 4px 0 0; animation: apparait .8s ease both; }
+.secoue { animation: secoue .45s; }
+
+#porte, #perso { transition: opacity .5s, transform .5s; }
+#porte.sortie, #perso.sortie { opacity: 0; transform: scale(.96); }
+
+/* Guirlande lumineuse */
+.guirlande { margin-top: 26px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.guirlande span {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 12px 2px currentColor;
+  animation: lueur 1.8s ease-in-out infinite;
+}
+.guirlande span:nth-child(3n+1) { color: #ff5a6e; }
+.guirlande span:nth-child(3n+2) { color: #5be38b; animation-delay: .3s; }
+.guirlande span:nth-child(3n)   { color: #ffd36b; animation-delay: .6s; }
+
+/* ===== AJOUT (code 4444) : écran prénom + photo ===== */
+#perso-nom { letter-spacing: .04em; }
+.bouton-photo {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 2px dashed rgba(255, 211, 107, .7);
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .25s, transform .2s;
+}
+.bouton-photo:hover { background: rgba(255, 211, 107, .2); transform: translateY(-2px); }
+.apercu {
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--or);
+  box-shadow: 0 0 24px rgba(255, 211, 107, .45);
+  animation: apparait .6s ease both;
+}
+.apercu img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lien {
+  background: none; border: 0; padding: 4px 8px;
+  color: rgba(255, 255, 255, .7); text-decoration: underline;
+  cursor: pointer; font-size: .92rem;
+}
+.lien:hover { color: var(--or); }
+/* ===== FIN DE L'AJOUT ===== */
+
+/* ================= CADEAU QUI S'OUVRE ================= */
+.gros-cadeau {
+  font-size: clamp(6rem, 28vw, 9rem);
+  line-height: 1;
+  filter: drop-shadow(0 0 30px rgba(255, 211, 107, .6));
+  animation: tremble .5s ease-in-out infinite;
+}
+#emballage.explose .gros-cadeau { animation: explose .7s ease-in forwards; }
+
+/* ================= LA SURPRISE ================= */
+.carte {
+  width: min(600px, 100%);
+  padding: clamp(22px, 5vw, 38px);
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .04));
+  border: 1px solid rgba(255, 255, 255, .22);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .45), 0 0 44px rgba(255, 211, 107, .12);
+}
+.carte > * { animation: apparait .9s ease both; }
+.carte > .guirlande { animation: none; }
+.carte > .sapin { animation: apparait .9s ease both, flotte 3.2s ease-in-out .9s infinite; }
+.carte > .titre-or { animation: apparait .9s ease both, brille 6s linear infinite; }
+
+.fleurs { letter-spacing: .15em; font-size: 1.15rem; margin: 6px 0; }
+.polaroid {
+  margin: 10px auto;
+  width: min(290px, 74vw);
+  padding: 12px 12px 10px;
+  background: #fffdf7;
+  border-radius: 6px;
+  color: #3b2a2a;
+  transform: rotate(-2.5deg);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, .5);
+  transition: transform .5s;
+}
+.polaroid:hover { transform: rotate(0) scale(1.03); }
+.polaroid .cadre { aspect-ratio: 4 / 5; overflow: hidden; background: #e6dfd2; }
+.polaroid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.polaroid .vide {
+  width: 100%; height: 100%; display: grid; place-items: center;
+  font-size: 4.5rem; font-family: "Segoe Script", "Brush Script MT", cursive; color: #fff;
+  background: linear-gradient(135deg, var(--rose), var(--or));
+}
+.polaroid figcaption {
+  font-family: "Segoe Script", "Brush Script MT", "Snell Roundhand", cursive;
+  font-size: 1.35rem;
+  padding-top: 10px;
+}
+
+.message {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.02rem, 3.9vw, 1.2rem);
+  line-height: 1.75;
+  margin: 22px 0 10px;
+  text-align: center;
+  cursor: pointer;
+}
+.message.ecrit::after { content: "▍"; margin-left: 2px; color: var(--or); animation: clignote 1s steps(1) infinite; }
+
+.poeme {
+  margin: 22px auto 10px;
+  padding: 16px 14px;
+  max-width: 480px;
+  font-style: italic;
+  color: var(--or);
+  border-top: 1px solid rgba(255, 211, 107, .4);
+  border-bottom: 1px solid rgba(255, 211, 107, .4);
+  line-height: 1.7;
+}
+.poeme span { display: block; opacity: 0; animation: apparait .9s ease forwards; animation-delay: calc(var(--i) * .9s); }
+
+.consigne { margin: 22px 0 10px; font-size: 1rem; opacity: .9; }
+.voeux { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.mini-cadeau {
+  width: 78px; height: 78px; font-size: 2.5rem;
+  border-radius: 18px;
+  border: 2px dashed rgba(255, 211, 107, .7);
+  background: rgba(255, 255, 255, .08);
+  cursor: pointer;
+  animation: saute 2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * .25s);
+  transition: background .3s;
+}
+.mini-cadeau:hover { background: rgba(255, 211, 107, .2); }
+.mini-cadeau.ouvert { animation: none; border-style: solid; opacity: .75; cursor: default; }
+.voeu-texte { min-height: 3.4em; margin: 14px auto 0; max-width: 460px; font-size: 1.05rem; line-height: 1.55; color: #ffe9b8; }
+.final { margin: 14px 0 0; font-size: 1.15rem; color: var(--rose); font-weight: 700; }
+
+.signature { font-family: "Segoe Script", "Brush Script MT", cursive; font-size: 1.35rem; margin: 6px 0 0; color: var(--rose); }
+
+#son {
+  position: fixed; top: 14px; right: 14px; z-index: 10;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .3);
+  background: rgba(255, 255, 255, .12);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: 1.2rem; cursor: pointer;
+}
+
+button:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+/* ================= ANIMATIONS ================= */
+@keyframes flotte   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes brille   { to { background-position: -250% 0; } }
+@keyframes lueur    { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.15); } }
+@keyframes apparait { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes secoue   { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-7px); } 80% { transform: translateX(7px); } }
+@keyframes tremble  { 0%, 100% { transform: rotate(-6deg) scale(1); } 50% { transform: rotate(6deg) scale(1.08); } }
+@keyframes explose  { 0% { transform: scale(1); opacity: 1; } 60% { transform: scale(1.5); opacity: 1; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes saute    { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes clignote { 50% { opacity: 0; } }
+/* Cadre photo en forme de cœur avec bordure rose (code "amour") */
+.polaroid.photo-coeur {
+  background: transparent;
+  box-shadow: none;
+  padding: 6px;
+  transform: none;
+  width: min(320px, 82vw);
+}
+.polaroid.photo-coeur:hover {
+  transform: scale(1.03);
+}
+.polaroid.photo-coeur .cadre {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: transparent;
+  overflow: visible;
+  filter: drop-shadow(0 10px 22px rgba(255, 143, 179, 0.45));
+}
+.polaroid.photo-coeur .cadre::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  background: var(--rose, #ff8fb3);
+  clip-path: path("M 155 280 C 155 280 20 192 20 98 C 20 46 62 18 103 18 C 130 18 147 35 155 54 C 163 35 180 18 207 18 C 248 18 290 46 290 98 C 290 192 155 280 155 280 Z");
+  z-index: 0;
+}
+.polaroid.photo-coeur .cadre img,
+.polaroid.photo-coeur .cadre .vide {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  clip-path: path("M 150 275 C 150 275 20 190 20 98 C 20 48 60 20 100 20 C 126 20 142 36 150 54 C 158 36 174 20 200 20 C 240 20 280 48 280 98 C 280 190 150 275 150 275 Z");
+}
+.polaroid.photo-coeur figcaption {
+  color: var(--rose);
+  margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
